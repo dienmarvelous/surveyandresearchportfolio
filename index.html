@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alex Morgan · Freelance Research & Survey Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:#03112b;color:#e8eef7;min-height:100vh;}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:3rem 2rem;position:relative;overflow:hidden;background:radial-gradient(ellipse at 60% 40%,#0a2a5e 0%,#03112b 70%);}
+.hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,#ffffff06 1px,transparent 1px);background-size:32px 32px;}
+.badge{display:inline-block;background:#0d2244;border:1px solid #1a3a6e;border-radius:100px;padding:6px 18px;font-size:12px;color:#7aa3d4;letter-spacing:2px;text-transform:uppercase;margin-bottom:2rem;}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,6vw,5rem);font-weight:400;line-height:1.1;margin-bottom:1.5rem;max-width:700px;}
+.hero h1 span{font-style:italic;color:#5ba3e8;}
+.hero p{font-size:1.05rem;color:#7aa3d4;max-width:480px;line-height:1.8;margin-bottom:2.5rem;}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;}
+.btn-primary{background:#2a6fcc;color:#ffffff;padding:14px 28px;border-radius:100px;font-weight:500;font-size:14px;text-decoration:none;letter-spacing:0.5px;transition:all .2s;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.btn-primary:hover{background:#3d85e0;}
+.btn-ghost{border:1px solid #1a3a6e;color:#7aa3d4;padding:14px 28px;border-radius:100px;font-size:14px;text-decoration:none;transition:all .2s;background:transparent;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.btn-ghost:hover{border-color:#5ba3e8;color:#5ba3e8;}
+.stats{display:flex;justify-content:center;gap:3rem;flex-wrap:wrap;margin-top:4rem;padding-top:3rem;border-top:1px solid #0d2244;}
+.stat{text-align:center;}
+.stat-num{font-family:'Playfair Display',serif;font-size:2rem;color:#5ba3e8;}
+.stat-label{font-size:12px;color:#3d6494;letter-spacing:1px;text-transform:uppercase;margin-top:4px;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.25rem 2rem;display:flex;justify-content:space-between;align-items:center;background:#03112bcc;backdrop-filter:blur(12px);border-bottom:1px solid #0d2244;}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.25rem;color:#e8eef7;}
+.nav-links{display:flex;gap:2rem;}
+.nav-links a{font-size:13px;color:#7aa3d4;text-decoration:none;letter-spacing:0.5px;transition:color .2s;}
+.nav-links a:hover{color:#e8eef7;}
+.nav-btn{font-size:13px;color:#7aa3d4;letter-spacing:0.5px;transition:color .2s;background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.nav-btn:hover{color:#e8eef7;}
+section{padding:6rem 2rem;}
+.section-inner{max-width:900px;margin:0 auto;}
+.section-label{font-size:11px;color:#3d6494;letter-spacing:3px;text-transform:uppercase;margin-bottom:1rem;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:400;margin-bottom:1rem;line-height:1.2;}
+.section-sub{color:#7aa3d4;font-size:1rem;line-height:1.8;max-width:560px;margin-bottom:3.5rem;}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;}
+.skill-card{background:#071a3e;border:1px solid #0d2244;border-radius:12px;padding:1.5rem;transition:border-color .2s;}
+.skill-card:hover{border-color:#2a6fcc55;}
+.skill-icon{font-size:1.5rem;margin-bottom:0.75rem;}
+.skill-title{font-size:14px;font-weight:500;margin-bottom:0.4rem;}
+.skill-desc{font-size:12px;color:#3d6494;line-height:1.6;}
+.work-grid{display:grid;gap:1.5rem;}
+.work-card{background:#071a3e;border:1px solid #0d2244;border-radius:16px;overflow:hidden;transition:border-color .2s;}
+.work-card:hover{border-color:#2a6fcc66;}
+.work-card-header{padding:2rem 2rem 1.5rem;border-bottom:1px solid #0d2244;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;}
+.work-tag{font-size:11px;background:#0d2244;border:1px solid #1a3a6e;color:#7aa3d4;padding:4px 12px;border-radius:100px;letter-spacing:1px;text-transform:uppercase;}
+.work-title{font-family:'Playfair Display',serif;font-size:1.4rem;margin-top:0.75rem;margin-bottom:0.25rem;}
+.work-client{font-size:12px;color:#3d6494;}
+.work-body{padding:2rem;}
+.work-content{background:#03112b;border:1px solid #0d2244;border-radius:10px;padding:1.5rem;font-size:13px;color:#a8c4e0;line-height:1.9;white-space:pre-wrap;}
+.work-meta{display:flex;gap:1.5rem;margin-top:1.5rem;flex-wrap:wrap;}
+.meta-item{font-size:12px;color:#3d6494;}
+.meta-item strong{color:#5ba3e8;}
+.contact-box{background:#071a3e;border:1px solid #0d2244;border-radius:16px;padding:3rem;text-align:center;}
+.contact-box h3{font-family:'Playfair Display',serif;font-size:2rem;margin-bottom:1rem;}
+.contact-box p{color:#7aa3d4;margin-bottom:2rem;line-height:1.8;}
+.contact-links{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.contact-link{display:flex;align-items:center;gap:8px;background:#0d2244;border:1px solid #1a3a6e;color:#7aa3d4;padding:12px 20px;border-radius:100px;font-size:13px;text-decoration:none;transition:all .2s;cursor:default;}
+.contact-link:hover{border-color:#5ba3e8;color:#5ba3e8;}
+footer{border-top:1px solid #0d2244;padding:2rem;text-align:center;font-size:12px;color:#1a3a6e;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Dien Marvelous</div>
+  <div class="nav-links">
+    <button class="nav-btn" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'});">About</button>
+    <button class="nav-btn" onclick="document.getElementById('surveys').scrollIntoView({behavior:'smooth'});">Surveys</button>
+    <button class="nav-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});">Contact</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="badge">Available for hire</div>
+  <h1>Freelance Research <span>& Survey</span> Specialist</h1>
+  <p>I help researchers, universities, and brands collect clean, thoughtful data through surveys, market research, and academic participation.</p>
+  <div class="hero-cta">
+    <button class="btn-primary" onclick="document.getElementById('surveys').scrollIntoView({behavior:'smooth'});">View Survey Samples</button>
+    <button class="btn-ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});">Get in Touch</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Projects Completed</div></div>
+    <div class="stat"><div class="stat-num">98%</div><div class="stat-label">Client Satisfaction</div></div>
+    <div class="stat"><div class="stat-num">24hr</div><div class="stat-label">Avg. Turnaround</div></div>
+  </div>
+</section>
+
+<section id="about" style="background:#050f24;">
+  <div class="section-inner">
+    <div class="section-label">What I Do</div>
+    <h2 class="section-title">Skills & Expertise</h2>
+    <p class="section-sub">From academic surveys to brand research, I bring precision and reliability to every task — including mobile app-based platforms.</p>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">📋</div>
+        <div class="skill-title">Survey Participation</div>
+        <div class="skill-desc">Academic, social, and market research surveys completed with genuine, thoughtful responses.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📱</div>
+        <div class="skill-title">Mobile App Proficiency</div>
+        <div class="skill-desc">Experienced with survey tools on iOS and Android — no setup time, no delays.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">✍️</div>
+        <div class="skill-title">Proposal Writing</div>
+        <div class="skill-desc">Compelling, tailored Upwork proposals that win contracts and communicate value clearly.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">⚡</div>
+        <div class="skill-title">Fast Turnaround</div>
+        <div class="skill-desc">Quick to start, reliable to finish. Most tasks completed same day or within 24 hours.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="surveys" style="background:#050f24;">
+  <div class="section-inner">
+    <div class="section-label">Survey Samples</div>
+    <h2 class="section-title">Completed Survey Responses</h2>
+    <p class="section-sub">Five sample survey responses demonstrating the quality, thoughtfulness, and honesty I bring to every research task.</p>
+
+    <div class="work-grid">
+
+      <div class="work-card">
+        <div class="work-card-header">
+          <div>
+            <div class="work-tag">University Survey</div>
+            <div class="work-title">Digital Habits &amp; Screen Time Study</div>
+            <div class="work-client">Client: Dept. of Psychology · Duration: 4 min 12 sec</div>
+          </div>
+        </div>
+        <div class="work-body">
+          <div class="work-content">Q1: How many hours per day do you spend on your smartphone?
+A: On average, I spend approximately 4–5 hours daily on my smartphone. This includes around 1.5 hours on social media, 1 hour on messaging apps, and the remainder split between news reading, navigation, and productivity tools.
+
+Q2: Do you feel your screen time negatively affects your sleep?
+A: Yes, moderately. I've noticed that using my phone within 30 minutes of bedtime tends to delay my sleep onset by 20–30 minutes. I've started using night mode and setting a screen cutoff at 10 PM on most nights.
+
+Q3: Have you ever attempted a digital detox? If yes, describe your experience.
+A: Yes, I attempted a 48-hour digital detox six months ago. The first few hours were uncomfortable — I kept reaching for my phone reflexively. By day two, I felt noticeably calmer and more present in conversations. I've since adopted weekly low-screen Sundays.
+
+Q4: Rate your overall digital wellbeing on a scale of 1–10.
+A: 6.5 — I'm aware of the habits I'd like to improve, and I'm actively working on them, but I haven't fully achieved the balance I'm aiming for.</div>
+          <div class="work-meta">
+            <div class="meta-item">Type: <strong>Academic</strong></div>
+            <div class="meta-item">Platform: <strong>Google Forms (Mobile)</strong></div>
+            <div class="meta-item">Rating: <strong>⭐ 5.0 / 5.0</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-card-header">
+          <div>
+            <div class="work-tag">Market Research</div>
+            <div class="work-title">Consumer Preferences — Food Delivery Apps</div>
+            <div class="work-client">Client: Brand Research Agency · Duration: 3 min 05 sec</div>
+          </div>
+        </div>
+        <div class="work-body">
+          <div class="work-content">Q1: Which food delivery apps do you use most frequently?
+A: I primarily use Uber Eats and a local delivery service. I choose based on which has the restaurant I want available, and often compare delivery fees before deciding.
+
+Q2: What is the most important factor when choosing a food delivery app?
+A: Delivery speed and accuracy are my top priorities. I've had experiences where items were missing or substituted without notice, which significantly impacts my trust in a platform.
+
+Q3: How likely are you to try a new food delivery app if offered a discount?
+A: Moderately likely. A discount alone isn't enough — I'd also want to see decent reviews and a good restaurant selection in my area before switching from a familiar platform.
+
+Q4: What improvements would you suggest to food delivery services?
+A: Better real-time tracking, clearer allergen labelling on menu items, and more transparent breakdown of fees before checkout. Hidden service charges are a major frustration.</div>
+          <div class="work-meta">
+            <div class="meta-item">Type: <strong>Market Research</strong></div>
+            <div class="meta-item">Platform: <strong>Typeform (Mobile App)</strong></div>
+            <div class="meta-item">Rating: <strong>⭐ 5.0 / 5.0</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-card-header">
+          <div>
+            <div class="work-tag">Social Survey</div>
+            <div class="work-title">Workplace Wellbeing &amp; Remote Work Study</div>
+            <div class="work-client">Client: HR Research Institute · Duration: 5 min 30 sec</div>
+          </div>
+        </div>
+        <div class="work-body">
+          <div class="work-content">Q1: Do you currently work remotely, in-office, or in a hybrid arrangement?
+A: Hybrid — I work remotely three days a week and from the office two days. This arrangement has been in place for about 14 months.
+
+Q2: How has remote work affected your productivity?
+A: Overall, my productivity has increased by roughly 20% when working remotely. Fewer interruptions and a customised workspace help me focus for longer stretches. However, collaborative tasks are more challenging without in-person interaction.
+
+Q3: What is the biggest challenge of remote work for you?
+A: Maintaining clear boundaries between work and personal life. Without a physical commute acting as a mental "off switch," I sometimes find myself working past my intended hours. I've started using a shutdown ritual — closing all tabs and writing tomorrow's task list — to create separation.
+
+Q4: Would you prefer full-time remote work if given the choice?
+A: Not entirely. I value the social connection and spontaneous idea-sharing that comes with being in-office a couple of days a week. Full remote would feel isolating for me personally.</div>
+          <div class="work-meta">
+            <div class="meta-item">Type: <strong>Social / HR Research</strong></div>
+            <div class="meta-item">Platform: <strong>SurveyMonkey (Mobile)</strong></div>
+            <div class="meta-item">Rating: <strong>⭐ 5.0 / 5.0</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-card-header">
+          <div>
+            <div class="work-tag">Health &amp; Lifestyle</div>
+            <div class="work-title">Physical Activity &amp; Mental Health Correlation Study</div>
+            <div class="work-client">Client: Public Health Faculty · Duration: 3 min 48 sec</div>
+          </div>
+        </div>
+        <div class="work-body">
+          <div class="work-content">Q1: How many times per week do you engage in physical exercise?
+A: I exercise 4 times per week on average — two strength training sessions, one long walk (60+ minutes), and one recreational sport activity on weekends.
+
+Q2: Do you notice a connection between exercise and your mood?
+A: Absolutely. On days I exercise, I feel noticeably more focused and less anxious by mid-afternoon. Missing more than two consecutive days tends to make me feel sluggish and more irritable.
+
+Q3: What barriers prevent you from exercising more frequently?
+A: Time constraints are the primary barrier, particularly during high-workload periods. Cost of gym memberships is also a consideration — I rely on free outdoor spaces more than paid facilities.
+
+Q4: Have you ever used a fitness app to track your activity?
+A: Yes, I've used two. I found them helpful for accountability in the first few months, but eventually stopped logging consistently. The gamification features felt more stressful than motivating after a while.</div>
+          <div class="work-meta">
+            <div class="meta-item">Type: <strong>Public Health</strong></div>
+            <div class="meta-item">Platform: <strong>Qualtrics (Mobile App)</strong></div>
+            <div class="meta-item">Rating: <strong>⭐ 5.0 / 5.0</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-card-header">
+          <div>
+            <div class="work-tag">Technology Survey</div>
+            <div class="work-title">AI Tools Adoption &amp; Public Perception Study</div>
+            <div class="work-client">Client: Tech Policy Research Group · Duration: 4 min 55 sec</div>
+          </div>
+        </div>
+        <div class="work-body">
+          <div class="work-content">Q1: Are you currently using any AI-powered tools in your daily life or work?
+A: Yes — I use AI writing assistants for drafting and editing, AI-powered search for research, and an AI scheduling tool to manage my calendar. I've integrated these tools gradually over the past year.
+
+Q2: What is your biggest concern about the rise of AI?
+A: Job displacement is a concern, but my more immediate worry is around misinformation — AI-generated content that appears credible but is factually incorrect. I've encountered this and it requires careful fact-checking habits.
+
+Q3: Do you trust AI-generated information as much as human-written content?
+A: Not equally. I treat AI output as a useful first draft or starting point, always verifying key facts through trusted sources. The confidence AI tools sometimes display on topics where they're incorrect makes scepticism important.
+
+Q4: How do you think governments should regulate AI?
+A: Regulation should focus on transparency (labelling AI-generated content), accountability (clear responsibility when AI causes harm), and protecting privacy. I believe light-touch regulation that doesn't stifle innovation is the right balance — but some guardrails are necessary.</div>
+          <div class="work-meta">
+            <div class="meta-item">Type: <strong>Tech Policy Research</strong></div>
+            <div class="meta-item">Platform: <strong>Microsoft Forms (Mobile)</strong></div>
+            <div class="meta-item">Rating: <strong>⭐ 5.0 / 5.0</strong></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="background:#050f24;">
+  <div class="section-inner">
+    <div class="contact-box">
+      <h3>Let's work together</h3>
+      <p>Have a survey, research task, or project that needs a reliable hand?<br>I'm available now and ready to start.</p>
+      <div class="contact-links">
+        <a href="https://www.upwork.com/freelancers/~0180805920d631c5b2?mp_source=share" class="contact-link" target="_blank">📩 &nbsp;Message me on Upwork</a>
+        <a href="https://www.upwork.com/freelancers/~0180805920d631c5b2?mp_source=share" class="contact-link" target="_blank">💼 &nbsp;View Upwork Profile</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Dien Marvelous · Freelance Research Specialist · Built for Upwork Portfolio</footer>
+
+</body>
+</html>
