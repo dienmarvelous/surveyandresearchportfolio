@@ -3,18 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Alex Morgan · Freelance Research & Survey Specialist</title>
+<title>Dien Marvelous · Freelance Research & Survey Specialist</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script>
+function scrollToSection(id){
+  var el = document.getElementById(id);
+  if(!el) return;
+  el.scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+</script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-padding-top:70px;}
 body{font-family:'DM Sans',sans-serif;background:#03112b;color:#e8eef7;min-height:100vh;}
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:3rem 2rem;position:relative;overflow:hidden;background:radial-gradient(ellipse at 60% 40%,#0a2a5e 0%,#03112b 70%);}
-.hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,#ffffff06 1px,transparent 1px);background-size:32px 32px;}
+
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:3rem 2rem;position:relative;background:radial-gradient(ellipse at 60% 40%,#0a2a5e 0%,#03112b 70%);}
+.hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,#ffffff06 1px,transparent 1px);background-size:32px 32px;pointer-events:none;}
 .badge{display:inline-block;background:#0d2244;border:1px solid #1a3a6e;border-radius:100px;padding:6px 18px;font-size:12px;color:#7aa3d4;letter-spacing:2px;text-transform:uppercase;margin-bottom:2rem;}
 .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,6vw,5rem);font-weight:400;line-height:1.1;margin-bottom:1.5rem;max-width:700px;}
 .hero h1 span{font-style:italic;color:#5ba3e8;}
 .hero p{font-size:1.05rem;color:#7aa3d4;max-width:480px;line-height:1.8;margin-bottom:2.5rem;}
-.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;position:relative;z-index:1;}
 .btn-primary{background:#2a6fcc;color:#ffffff;padding:14px 28px;border-radius:100px;font-weight:500;font-size:14px;text-decoration:none;letter-spacing:0.5px;transition:all .2s;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;}
 .btn-primary:hover{background:#3d85e0;}
 .btn-ghost{border:1px solid #1a3a6e;color:#7aa3d4;padding:14px 28px;border-radius:100px;font-size:14px;text-decoration:none;transition:all .2s;background:transparent;cursor:pointer;font-family:'DM Sans',sans-serif;}
@@ -67,9 +76,9 @@ footer{border-top:1px solid #0d2244;padding:2rem;text-align:center;font-size:12p
 <nav>
   <div class="nav-logo">Dien Marvelous</div>
   <div class="nav-links">
-    <button class="nav-btn" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'});">About</button>
-    <button class="nav-btn" onclick="document.getElementById('surveys').scrollIntoView({behavior:'smooth'});">Surveys</button>
-    <button class="nav-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});">Contact</button>
+    <button class="nav-btn" onclick="scrollToSection('about')">About</button>
+    <button class="nav-btn" onclick="scrollToSection('surveys')">Surveys</button>
+    <button class="nav-btn" onclick="scrollToSection('contact')">Contact</button>
   </div>
 </nav>
 
@@ -78,8 +87,8 @@ footer{border-top:1px solid #0d2244;padding:2rem;text-align:center;font-size:12p
   <h1>Freelance Research <span>& Survey</span> Specialist</h1>
   <p>I help researchers, universities, and brands collect clean, thoughtful data through surveys, market research, and academic participation.</p>
   <div class="hero-cta">
-    <button class="btn-primary" onclick="document.getElementById('surveys').scrollIntoView({behavior:'smooth'});">View Survey Samples</button>
-    <button class="btn-ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});">Get in Touch</button>
+    <button class="btn-primary" onclick="scrollToSection('surveys')">View Survey Samples</button>
+    <button class="btn-ghost" onclick="scrollToSection('contact')">Get in Touch</button>
   </div>
   <div class="stats">
     <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Projects Completed</div></div>
@@ -285,6 +294,7 @@ A: Regulation should focus on transparency (labelling AI-generated content), acc
 </section>
 
 <footer>© 2026 Dien Marvelous · Freelance Research Specialist · Built for Upwork Portfolio</footer>
+
 
 </body>
 </html>
